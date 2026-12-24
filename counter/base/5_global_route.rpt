@@ -1,0 +1,368 @@
+
+==========================================================================
+global route report_tns
+--------------------------------------------------------------------------
+tns max 0.00
+
+==========================================================================
+global route report_wns
+--------------------------------------------------------------------------
+wns max 0.00
+
+==========================================================================
+global route report_worst_slack
+--------------------------------------------------------------------------
+worst slack max 9.53
+
+==========================================================================
+global route report_clock_min_period
+--------------------------------------------------------------------------
+clk period_min = 0.47 fmax = 2105.99
+
+==========================================================================
+global route report_clock_skew
+--------------------------------------------------------------------------
+Clock clk
+   0.05 source latency count[0]$_SDFF_PP0_/CK ^
+  -0.05 target latency count[0]$_SDFF_PP0_/CK ^
+   0.10 clock uncertainty
+   0.00 CRPR
+--------------
+   0.10 setup skew
+
+
+==========================================================================
+global route report_checks -path_delay min
+--------------------------------------------------------------------------
+Startpoint: count[0]$_SDFF_PP0_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: count[0]$_SDFF_PP0_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                          0.00    0.00   clock clk (rise edge)
+                          0.00    0.00   clock source latency
+     1    2.46    0.00    0.00    0.00 ^ clk (in)
+                                         clk (net)
+                  0.00    0.00    0.00 ^ clkbuf_0_clk/A (CLKBUF_X2)
+     2    4.36    0.01    0.02    0.02 ^ clkbuf_0_clk/Z (CLKBUF_X2)
+                                         clknet_0_clk (net)
+                  0.01    0.00    0.02 ^ clkbuf_1_1__f_clk/A (CLKBUF_X2)
+     2    2.37    0.01    0.03    0.05 ^ clkbuf_1_1__f_clk/Z (CLKBUF_X2)
+                                         clknet_1_1__leaf_clk (net)
+                  0.01    0.00    0.05 ^ count[0]$_SDFF_PP0_/CK (DFF_X1)
+     1    1.16    0.01    0.06    0.11 ^ count[0]$_SDFF_PP0_/QN (DFF_X1)
+                                         _00_ (net)
+                  0.01    0.00    0.11 ^ hold6/A (BUF_X1)
+     1    1.22    0.01    0.02    0.13 ^ hold6/Z (BUF_X1)
+                                         net6 (net)
+                  0.01    0.00    0.13 ^ _20_/A2 (AND2_X1)
+     1    1.44    0.01    0.03    0.16 ^ _20_/ZN (AND2_X1)
+                                         _03_ (net)
+                  0.01    0.00    0.16 ^ count[0]$_SDFF_PP0_/D (DFF_X1)
+                                  0.16   data arrival time
+
+                          0.00    0.00   clock clk (rise edge)
+                          0.00    0.00   clock source latency
+     1    2.46    0.00    0.00    0.00 ^ clk (in)
+                                         clk (net)
+                  0.00    0.00    0.00 ^ clkbuf_0_clk/A (CLKBUF_X2)
+     2    4.36    0.01    0.02    0.02 ^ clkbuf_0_clk/Z (CLKBUF_X2)
+                                         clknet_0_clk (net)
+                  0.01    0.00    0.02 ^ clkbuf_1_1__f_clk/A (CLKBUF_X2)
+     2    2.37    0.01    0.03    0.05 ^ clkbuf_1_1__f_clk/Z (CLKBUF_X2)
+                                         clknet_1_1__leaf_clk (net)
+                  0.01    0.00    0.05 ^ count[0]$_SDFF_PP0_/CK (DFF_X1)
+                          0.10    0.15   clock uncertainty
+                          0.00    0.15   clock reconvergence pessimism
+                          0.01    0.16   library hold time
+                                  0.16   data required time
+-----------------------------------------------------------------------------
+                                  0.16   data required time
+                                 -0.16   data arrival time
+-----------------------------------------------------------------------------
+                                  0.01   slack (MET)
+
+
+
+==========================================================================
+global route report_checks -path_delay max
+--------------------------------------------------------------------------
+Startpoint: count[2]$_SDFF_PP0_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: count[2] (output port clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                          0.00    0.00   clock clk (rise edge)
+                          0.00    0.00   clock source latency
+     1    2.46    0.00    0.00    0.00 ^ clk (in)
+                                         clk (net)
+                  0.00    0.00    0.00 ^ clkbuf_0_clk/A (CLKBUF_X2)
+     2    4.36    0.01    0.02    0.02 ^ clkbuf_0_clk/Z (CLKBUF_X2)
+                                         clknet_0_clk (net)
+                  0.01    0.00    0.02 ^ clkbuf_1_0__f_clk/A (CLKBUF_X2)
+     2    3.46    0.01    0.03    0.05 ^ clkbuf_1_0__f_clk/Z (CLKBUF_X2)
+                                         clknet_1_0__leaf_clk (net)
+                  0.01    0.00    0.05 ^ count[2]$_SDFF_PP0_/CK (DFF_X1)
+     4    7.71    0.02    0.10    0.15 ^ count[2]$_SDFF_PP0_/Q (DFF_X1)
+                                         net4 (net)
+                  0.02    0.00    0.15 ^ output4/A (BUF_X1)
+     1    0.34    0.00    0.02    0.17 ^ output4/Z (BUF_X1)
+                                         count[2] (net)
+                  0.00    0.00    0.17 ^ count[2] (out)
+                                  0.17   data arrival time
+
+                         10.00   10.00   clock clk (rise edge)
+                          0.00   10.00   clock network delay (propagated)
+                         -0.10    9.90   clock uncertainty
+                          0.00    9.90   clock reconvergence pessimism
+                         -0.20    9.70   output external delay
+                                  9.70   data required time
+-----------------------------------------------------------------------------
+                                  9.70   data required time
+                                 -0.17   data arrival time
+-----------------------------------------------------------------------------
+                                  9.53   slack (MET)
+
+
+
+==========================================================================
+global route report_checks -unconstrained
+--------------------------------------------------------------------------
+Startpoint: count[2]$_SDFF_PP0_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: count[2] (output port clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                          0.00    0.00   clock clk (rise edge)
+                          0.00    0.00   clock source latency
+     1    2.46    0.00    0.00    0.00 ^ clk (in)
+                                         clk (net)
+                  0.00    0.00    0.00 ^ clkbuf_0_clk/A (CLKBUF_X2)
+     2    4.36    0.01    0.02    0.02 ^ clkbuf_0_clk/Z (CLKBUF_X2)
+                                         clknet_0_clk (net)
+                  0.01    0.00    0.02 ^ clkbuf_1_0__f_clk/A (CLKBUF_X2)
+     2    3.46    0.01    0.03    0.05 ^ clkbuf_1_0__f_clk/Z (CLKBUF_X2)
+                                         clknet_1_0__leaf_clk (net)
+                  0.01    0.00    0.05 ^ count[2]$_SDFF_PP0_/CK (DFF_X1)
+     4    7.71    0.02    0.10    0.15 ^ count[2]$_SDFF_PP0_/Q (DFF_X1)
+                                         net4 (net)
+                  0.02    0.00    0.15 ^ output4/A (BUF_X1)
+     1    0.34    0.00    0.02    0.17 ^ output4/Z (BUF_X1)
+                                         count[2] (net)
+                  0.00    0.00    0.17 ^ count[2] (out)
+                                  0.17   data arrival time
+
+                         10.00   10.00   clock clk (rise edge)
+                          0.00   10.00   clock network delay (propagated)
+                         -0.10    9.90   clock uncertainty
+                          0.00    9.90   clock reconvergence pessimism
+                         -0.20    9.70   output external delay
+                                  9.70   data required time
+-----------------------------------------------------------------------------
+                                  9.70   data required time
+                                 -0.17   data arrival time
+-----------------------------------------------------------------------------
+                                  9.53   slack (MET)
+
+
+
+==========================================================================
+global route report_check_types -max_slew -max_cap -max_fanout -violators
+--------------------------------------------------------------------------
+
+==========================================================================
+global route max_slew_check_slack
+--------------------------------------------------------------------------
+0.17498749494552612
+
+==========================================================================
+global route max_slew_check_limit
+--------------------------------------------------------------------------
+0.1985349953174591
+
+==========================================================================
+global route max_slew_check_slack_limit
+--------------------------------------------------------------------------
+0.8814
+
+==========================================================================
+global route max_fanout_check_slack
+--------------------------------------------------------------------------
+1.0000000150474662e+30
+
+==========================================================================
+global route max_fanout_check_limit
+--------------------------------------------------------------------------
+1.0000000150474662e+30
+
+==========================================================================
+global route max_capacitance_check_slack
+--------------------------------------------------------------------------
+23.150318145751953
+
+==========================================================================
+global route max_capacitance_check_limit
+--------------------------------------------------------------------------
+26.702899932861328
+
+==========================================================================
+global route max_capacitance_check_slack_limit
+--------------------------------------------------------------------------
+0.8670
+
+==========================================================================
+global route max_slew_violation_count
+--------------------------------------------------------------------------
+max slew violation count 0
+
+==========================================================================
+global route max_fanout_violation_count
+--------------------------------------------------------------------------
+max fanout violation count 0
+
+==========================================================================
+global route max_cap_violation_count
+--------------------------------------------------------------------------
+max cap violation count 0
+
+==========================================================================
+global route setup_violation_count
+--------------------------------------------------------------------------
+setup violation count 0
+
+==========================================================================
+global route hold_violation_count
+--------------------------------------------------------------------------
+hold violation count 0
+
+==========================================================================
+global route report_checks -path_delay max reg to reg
+--------------------------------------------------------------------------
+Startpoint: count[1]$_SDFF_PP0_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: count[2]$_SDFF_PP0_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock clk (rise edge)
+   0.00    0.00   clock source latency
+   0.00    0.00 ^ clk (in)
+   0.02    0.02 ^ clkbuf_0_clk/Z (CLKBUF_X2)
+   0.03    0.05 ^ clkbuf_1_1__f_clk/Z (CLKBUF_X2)
+   0.00    0.05 ^ count[1]$_SDFF_PP0_/CK (DFF_X1)
+   0.10    0.15 ^ count[1]$_SDFF_PP0_/Q (DFF_X1)
+   0.04    0.19 ^ _32_/CO (HA_X1)
+   0.01    0.20 v _23_/ZN (NOR2_X1)
+   0.04    0.24 ^ _24_/ZN (NOR3_X2)
+   0.00    0.24 ^ count[2]$_SDFF_PP0_/D (DFF_X1)
+           0.24   data arrival time
+
+  10.00   10.00   clock clk (rise edge)
+   0.00   10.00   clock source latency
+   0.00   10.00 ^ clk (in)
+   0.02   10.02 ^ clkbuf_0_clk/Z (CLKBUF_X2)
+   0.03   10.05 ^ clkbuf_1_0__f_clk/Z (CLKBUF_X2)
+   0.00   10.05 ^ count[2]$_SDFF_PP0_/CK (DFF_X1)
+  -0.10    9.95   clock uncertainty
+   0.00    9.95   clock reconvergence pessimism
+  -0.03    9.92   library setup time
+           9.92   data required time
+---------------------------------------------------------
+           9.92   data required time
+          -0.24   data arrival time
+---------------------------------------------------------
+           9.68   slack (MET)
+
+
+
+==========================================================================
+global route report_checks -path_delay min reg to reg
+--------------------------------------------------------------------------
+Startpoint: count[0]$_SDFF_PP0_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: count[0]$_SDFF_PP0_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock clk (rise edge)
+   0.00    0.00   clock source latency
+   0.00    0.00 ^ clk (in)
+   0.02    0.02 ^ clkbuf_0_clk/Z (CLKBUF_X2)
+   0.03    0.05 ^ clkbuf_1_1__f_clk/Z (CLKBUF_X2)
+   0.00    0.05 ^ count[0]$_SDFF_PP0_/CK (DFF_X1)
+   0.06    0.11 ^ count[0]$_SDFF_PP0_/QN (DFF_X1)
+   0.02    0.13 ^ hold6/Z (BUF_X1)
+   0.03    0.16 ^ _20_/ZN (AND2_X1)
+   0.00    0.16 ^ count[0]$_SDFF_PP0_/D (DFF_X1)
+           0.16   data arrival time
+
+   0.00    0.00   clock clk (rise edge)
+   0.00    0.00   clock source latency
+   0.00    0.00 ^ clk (in)
+   0.02    0.02 ^ clkbuf_0_clk/Z (CLKBUF_X2)
+   0.03    0.05 ^ clkbuf_1_1__f_clk/Z (CLKBUF_X2)
+   0.00    0.05 ^ count[0]$_SDFF_PP0_/CK (DFF_X1)
+   0.10    0.15   clock uncertainty
+   0.00    0.15   clock reconvergence pessimism
+   0.01    0.16   library hold time
+           0.16   data required time
+---------------------------------------------------------
+           0.16   data required time
+          -0.16   data arrival time
+---------------------------------------------------------
+           0.01   slack (MET)
+
+
+
+==========================================================================
+global route critical path target clock latency max path
+--------------------------------------------------------------------------
+0.0500
+
+==========================================================================
+global route critical path target clock latency min path
+--------------------------------------------------------------------------
+0.0517
+
+==========================================================================
+global route critical path source clock latency min path
+--------------------------------------------------------------------------
+0.0000
+
+==========================================================================
+global route critical path delay
+--------------------------------------------------------------------------
+0.1748
+
+==========================================================================
+global route critical path slack
+--------------------------------------------------------------------------
+9.5252
+
+==========================================================================
+global route slack div critical path delay
+--------------------------------------------------------------------------
+5449.199085
+
+==========================================================================
+global route report_power
+--------------------------------------------------------------------------
+Group                  Internal  Switching    Leakage      Total
+                          Power      Power      Power      Power (Watts)
+----------------------------------------------------------------
+Sequential             2.50e-06   1.75e-07   3.11e-07   2.98e-06  39.0%
+Combinational          3.59e-07   1.91e-07   5.64e-07   1.11e-06  14.6%
+Clock                  2.24e-06   1.23e-06   6.88e-08   3.54e-06  46.4%
+Macro                  0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+Pad                    0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+----------------------------------------------------------------
+Total                  5.10e-06   1.60e-06   9.43e-07   7.64e-06 100.0%
+                          66.7%      20.9%      12.4%

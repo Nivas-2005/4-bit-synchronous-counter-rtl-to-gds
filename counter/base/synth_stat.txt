@@ -1,0 +1,35 @@
+
+23. Printing statistics.
+
+=== counter ===
+
+        +----------------------------Count including submodules.
+        |        +-------------------Area including submodules.
+        |        |        +----------Local count, excluding submodules.
+        |        |        |        +-Local area, excluding submodules.
+        |        |        |        | 
+       22        -       22        - wires
+       25        -       25        - wire bits
+        3        -        3        - public wires
+        6        -        6        - public wire bits
+        3        -        3        - ports
+        6        -        6        - port bits
+        -        -        -        - memories
+        -        -        -        - memory bits
+        -        -        -        - processes
+       18   35.112       18   35.112 cells
+        2    2.128        2    2.128   AND2_X1
+        4   18.088        4   18.088   DFF_X1
+        1     2.66        1     2.66   HA_X1
+        1    0.532        1    0.532   INV_X1
+        2    1.596        2    1.596   INV_X2
+        1    0.798        1    0.798   NAND2_X1
+        2     2.66        2     2.66   NAND2_X2
+        1    1.862        1    1.862   NAND3_X2
+        2    1.596        2    1.596   NOR2_X1
+        1     1.33        1     1.33   NOR2_X2
+        1    1.862        1    1.862   NOR3_X2
+
+   Chip area for module '\counter': 35.112000
+     of which used for sequential elements: 18.088000 (51.52%)
+
